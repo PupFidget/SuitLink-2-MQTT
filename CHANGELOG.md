@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.1.0] - 2026-12-22
+
+### Changed
+
+- Rebranded the project, Home Assistant App, Windows 11 desktop app, installer, documentation, and vector/raster assets from **Star Citizen 2 MQTT (SC2M)** to **SuitLink 2 MQTT (SL2M)**.
+- Renamed the GitHub repository to `https://github.com/PupFidget/SuitLink-2-MQTT`.
+- Renamed the Windows installer output to `SuitLink2MQTT-2.1.0-win-x64.msi` while preserving the existing `UpgradeCode`, install directory, and `%APPDATA%` folder for seamless upgrades.
+- Updated vector logo, icons, tray icon, GitHub banner, and architecture flowchart to SL2M branding.
+
+### Removed
+
+- Removed the Material dashboard (`dashboards/sc_telemetry_dashboard.yaml`). The standard Home Assistant Lovelace dashboard (`dashboards/sc_telemetry_dashboard_native.yaml`) remains included.
+
 ## [2.0.3] - 2026-12-19
 
 ### Changed
@@ -190,19 +203,20 @@
 - **Windows 11 Desktop App & Per-User Installer (`windows-app/`, `windows-installer/`):** `.NET 9` Fluent UI + System Tray configuration app, 256-bit CSPRNG Bearer Token generator with DPAPI encryption, atomic `USER.cfg` editor, PyInstaller `--onedir` (`upx=False`) bundled worker, and WiX per-user `.msi` installer.
 - **Dashboards, Tests & CI (`dashboards/`, `tests/`, `.github/workflows/release.yml`):** Material Symbols and pure-native Lovelace Sections dashboards, Dockerized end-to-end integration tests, `pip-audit` and NuGet vulnerability audits, `.gitignore` hardening, and automated GitHub Releases.
 
-[2.0.3]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v2.0.0...main
-[2.0.2]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v2.0.0...main
-[2.0.1]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v2.0.0...main
-[2.0.0]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.1.4...v2.0.0
-[1.1.4]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.1.3...v1.1.4
-[1.1.3]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.1.2...v1.1.3
-[1.1.2]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.6...v1.1.0
-[1.0.6]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.5...v1.0.6
-[1.0.5]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.4...v1.0.5
-[1.0.4]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.3...v1.0.4
-[1.0.3]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.2...v1.0.3
-[1.0.2]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/PupFidget/Star-Citizen-2-MQTT/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/PupFidget/Star-Citizen-2-MQTT/releases/tag/v1.0.0
+[2.1.0]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...v2.1.0
+[2.0.3]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...main
+[2.0.2]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...main
+[2.0.1]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...main
+[2.0.0]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.1.4...v2.0.0
+[1.1.4]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.1.3...v1.1.4
+[1.1.3]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.1.2...v1.1.3
+[1.1.2]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.6...v1.1.0
+[1.0.6]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.5...v1.0.6
+[1.0.5]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.4...v1.0.5
+[1.0.4]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/PupFidget/SuitLink-2-MQTT/releases/tag/v1.0.0

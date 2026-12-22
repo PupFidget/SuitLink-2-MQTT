@@ -1,8 +1,8 @@
-# Star Citizen 2 MQTT (SC2M) — HAOS Deployment Guide
+# SuitLink 2 MQTT (SL2M) — HAOS Deployment Guide
 
-This guide covers deploying **Star Citizen 2 MQTT** (**SC2M**) on Home Assistant OS (HAOS), including local `/addons` Samba development on `aarch64` or `amd64` hosts.
+This guide covers deploying **SuitLink 2 MQTT** (**SL2M**) on Home Assistant OS (HAOS), including local `/addons` Samba development on `aarch64` or `amd64` hosts.
 
-**NOTE:** For normal installation, add `https://github.com/PupFidget/Star-Citizen-2-MQTT` in the Home Assistant App Store instead. See [Installation Guide](INSTALL.md).
+**NOTE:** For normal installation, add `https://github.com/PupFidget/SuitLink-2-MQTT` in the Home Assistant App Store instead. See [Installation Guide](INSTALL.md).
 
 **WARNING:** Never commit or hardcode real hostnames, LAN IP addresses, **Bearer Token** values, or **MQTT Broker** passwords.
 
@@ -22,7 +22,7 @@ This guide covers deploying **Star Citizen 2 MQTT** (**SC2M**) on Home Assistant
 2. Copy the `ha-app/sc_telemetry/` folder from this repository to `\\<HA_HOST>\addons\sc_telemetry\`.
 3. In Home Assistant, open **Settings > Apps > Install app**.
 4. Open the top-right three-dot menu and select **Check for updates**.
-5. Scroll to **Local Apps**, select **Star Citizen 2 MQTT**, and click **Install**.
+5. Scroll to **Local Apps**, select **SuitLink 2 MQTT**, and click **Install**.
 
 ---
 
@@ -30,7 +30,7 @@ This guide covers deploying **Star Citizen 2 MQTT** (**SC2M**) on Home Assistant
 
 The manifest (`config.yaml`) declares `services: ["mqtt:need"]`. At startup, the S6-Overlay entrypoint queries `bashio::services mqtt` to auto-discover **Mosquitto broker** credentials.
 
-1. Open **Settings > Apps > Star Citizen 2 MQTT > Configuration**.
+1. Open **Settings > Apps > SuitLink 2 MQTT > Configuration**.
 2. Set `ws_token` to the 256-bit **Bearer Token** generated in **Windows Telemetry Bridge**.
 3. Keep `ws_port` at `8765`.
 4. *(Optional TLS)* Set `ws_ssl` to `true` and set `ws_certfile` and `ws_keyfile` inside `/ssl` to enable `wss://`.
@@ -41,7 +41,7 @@ The manifest (`config.yaml`) declares `services: ["mqtt:need"]`. At startup, the
 
 ## 4. Verify via the Ingress Web UI and Mock Simulator
 
-1. Click **SC2M** in the Home Assistant sidebar (or click **Open Web UI**).
+1. Click **SL2M** in the Home Assistant sidebar (or click **Open Web UI**).
 2. Inspect the status tiles (**MQTT Broker**, **PC Bridge**, **Game Link**, **Actions (5.0 LIVE)**, and **Stream Rate**).
 3. *(Optional)* Select `flight_cycle` and click **Start Mock Simulator** to publish synthetic Star Citizen 5.0 LIVE frames.
 4. Open **Settings > Devices & services > MQTT** and verify both devices appear: **Star Citizen Active Ship** and **Star Citizen Pilot**.
@@ -51,22 +51,21 @@ The manifest (`config.yaml`) declares `services: ["mqtt:need"]`. At startup, the
 ## 5. Switching Back to the GitHub App Store Repository
 
 1. Stop and uninstall the local `/addons/sc_telemetry` App, then remove `\\<HA_HOST>\addons\sc_telemetry\`.
-2. Add `https://github.com/PupFidget/Star-Citizen-2-MQTT` under **Settings > Apps > Install app > Repositories > Add**.
-3. Refresh the App Store and install **Star Citizen 2 MQTT**.
+2. Add `https://github.com/PupFidget/SuitLink-2-MQTT` under **Settings > Apps > Install app > Repositories > Add**.
+3. Refresh the App Store and install **SuitLink 2 MQTT**.
 
 ---
 
-## 6. Installing the Lovelace Dashboards
+## 6. Installing the Lovelace Dashboard
 
-Two `sections` dashboards are provided in `dashboards/`:
+A standard Home Assistant `sections` dashboard is provided in `dashboards/`:
 
 | File | Stack | Dependencies |
 | --- | --- | --- |
-| [sc_telemetry_dashboard.yaml](../dashboards/sc_telemetry_dashboard.yaml) | Material Home Assistant + native `sections` cards | Material Home Assistant + `beecho01/material-symbols` |
 | [sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml) | Native Home Assistant cards | None (`mdi:` icons only) |
 
-1. Open **Settings > Dashboards > Add Dashboard**, enter title `Star Citizen 2 MQTT`, set **URL** to `star-citizen`, and click **Create**.
+1. Open **Settings > Dashboards > Add Dashboard**, enter title `SuitLink 2 MQTT`, set **URL** to `star-citizen`, and click **Create**.
 2. Open the dashboard, enter edit mode, open the three-dot menu, and select **Raw configuration editor**.
-3. Paste the contents of your chosen dashboard YAML and click **Save**.
+3. Paste the contents of [sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml) and click **Save**.
 
-**NOTE:** Both dashboards use the `star-citizen` URL path for view-switching links (`/star-citizen/flight-ship`, `/star-citizen/pilot-vitals`, and `/star-citizen/controls-diagnostics`).
+**NOTE:** The dashboard uses the `star-citizen` URL path for view-switching links (`/star-citizen/flight-ship`, `/star-citizen/pilot-vitals`, and `/star-citizen/controls-diagnostics`).

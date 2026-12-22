@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://sc-telemetry.local/schemas/sc_telemetry_contract.schema.json",
-  "title": "Star Citizen 2 MQTT WebSocket Contract v2.0.0",
+  "title": "SuitLink 2 MQTT WebSocket Contract v2.0.0",
   "description": "Authoritative JSON Schema Draft 2020-12 for WebSocket envelopes and normalized telemetry payloads between pc-bridge and ha-app, derived from official CIG SDK sc-5.0.4 (proto/sc/game/telemetry/v1/).",
   "type": "object",
   "required": ["schema_version", "type", "seq", "timestamp", "payload"],

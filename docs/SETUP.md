@@ -1,4 +1,4 @@
-# Star Citizen 2 MQTT (SC2M) — Configuration and First-Run Setup Guide
+# SuitLink 2 MQTT (SL2M) — Configuration and First-Run Setup Guide
 
 Follow these steps to configure Star Citizen 5.0 LIVE telemetry, connect Home Assistant, and import a dashboard.
 
@@ -44,7 +44,7 @@ Use the **Optional USER.cfg Settings (Star Citizen 5.0 LIVE)** expander on **Ser
 5. Select a PEM file in **Custom CA Certificate** if you use `wss` with a local or self-signed certificate.
 6. Click **Generate** in the **Bearer Token** row to create a random 256-bit secret.
 7. Click **Copy** to copy the **Bearer Token**.
-8. Open **Home Assistant App** (**Star Citizen 2 MQTT**) > **Configuration**, paste the token into `ws_token`, click **Save**, and restart the App.
+8. Open **Home Assistant App** (**SuitLink 2 MQTT**) > **Configuration**, paste the token into `ws_token`, click **Save**, and restart the App.
 9. Return to **Windows Telemetry Bridge** and click **Test Connection**.
 10. Click **Save & Apply** when the connection test passes.
 
@@ -80,20 +80,18 @@ Use Mock Mode to verify your setup before launching Star Citizen.
 7. Confirm **Star Citizen Active Ship** and **Star Citizen Pilot** appear with live sensor updates.
 8. Turn **Mock Telemetry Mode** off in **Tools & Logs** and click **Save & Apply** before playing live.
 
-**NOTE:** You can also click **Start Mock Simulator** in the **SC2M** Ingress UI in Home Assistant to test without a Windows PC.
+**NOTE:** You can also click **Start simulator** in the **SL2M** Ingress UI in Home Assistant to test without a Windows PC.
 
 ---
 
 ## 5. Import the Lovelace Dashboard
 
-Choose either the Material dashboard ([sc_telemetry_dashboard.yaml](../dashboards/sc_telemetry_dashboard.yaml)) or the pure-native dashboard ([sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml)).
+Import the Lovelace dashboard from [sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml). It uses standard Home Assistant cards and `mdi:` icons with zero custom card dependencies.
 
-**NOTE:** The Material dashboard requires Material Symbols (`m3r:` / `m3rf:`) cards from HACS. Choose the native dashboard for zero custom card dependencies.
-
-1. Open [sc_telemetry_dashboard.yaml](../dashboards/sc_telemetry_dashboard.yaml) or [sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml) and copy all YAML contents.
+1. Open [sc_telemetry_dashboard_native.yaml](../dashboards/sc_telemetry_dashboard_native.yaml) and copy all YAML contents.
 2. Open Home Assistant and select **Settings** > **Dashboards**.
 3. Click **Add Dashboard** > **New dashboard from scratch**.
-4. Enter `Star Citizen 2 MQTT` as the title, set **URL** to `star-citizen`, and click **Create**.
+4. Enter `SuitLink 2 MQTT` as the title, set **URL** to `star-citizen`, and click **Create**.
 5. Open the new dashboard, click the top-right pencil icon, open the three-dot menu, and select **Raw configuration editor**.
 6. Replace all contents with your copied YAML and click **Save**.
 7. Verify all three views: **Flight & Ship**, **Pilot Vitals & Environment**, and **Controls & Diagnostics**.

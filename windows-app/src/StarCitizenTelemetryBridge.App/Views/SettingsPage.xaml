@@ -102,7 +102,7 @@
                             <ui:TextBlock
                                 FontTypography="BodyStrong"
                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                Text="Star Citizen 2 MQTT (SC2M)"
+                                Text="SuitLink 2 MQTT (SL2M)"
                                 TextWrapping="Wrap" />
                             <ui:TextBlock
                                 FontTypography="Caption"
@@ -112,9 +112,9 @@
                         </StackPanel>
                     </Grid>
                     <ui:HyperlinkButton
-                        Content="https://github.com/PupFidget/Star-Citizen-2-MQTT"
+                        Content="https://github.com/PupFidget/SuitLink-2-MQTT"
                         Icon="{ui:SymbolIcon Open24}"
-                        NavigateUri="https://github.com/PupFidget/Star-Citizen-2-MQTT" />
+                        NavigateUri="https://github.com/PupFidget/SuitLink-2-MQTT" />
                 </StackPanel>
             </Border>
         </StackPanel>

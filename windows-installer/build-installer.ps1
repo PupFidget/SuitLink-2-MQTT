@@ -5,7 +5,7 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$Version = "2.0.0",
+    [string]$Version = "2.1.0",
 
     [Parameter()]
     [switch]$SkipProtoCodegen
@@ -198,7 +198,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "WiX MSI build failed with exit code $LASTEXITCODE"
 }
 
-$MsiName = "StarCitizenTelemetryBridge-$Version-win-x64.msi"
+$MsiName = "SuitLink2MQTT-$Version-win-x64.msi"
 $BuiltMsi = Get-ChildItem -Path (Join-Path $InstallerDir "bin\Release") -Recurse -Filter "*.msi" | Select-Object -First 1
 if ($null -eq $BuiltMsi) {
     throw "MSI build completed but no .msi file was found under windows-installer\bin\Release."

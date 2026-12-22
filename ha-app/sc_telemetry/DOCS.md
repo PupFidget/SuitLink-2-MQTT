@@ -1,4 +1,4 @@
-# Star Citizen 2 MQTT (SC2M) — Documentation
+# SuitLink 2 MQTT (SL2M) — Documentation
 
 This **Home Assistant App** receives Star Citizen 5.0 LIVE telemetry (official CIG SDK `sc-5.0.4`) from **Windows Telemetry Bridge** over WebSocket (`ws://` or `wss://`).
 It publishes `158` MQTT Discovery entities (`132` sensors and `26` allowlisted controls) under **Star Citizen Active Ship** and **Star Citizen Pilot**.
@@ -10,13 +10,13 @@ It publishes `158` MQTT Discovery entities (`132` sensors and `26` allowlisted c
 1. Open Home Assistant and select **Settings** > **Apps**.
 2. Click **Install app**.
 3. Open the top-right three-dot menu and click **Repositories**.
-4. Paste `https://github.com/PupFidget/Star-Citizen-2-MQTT` and click **Add**.
-5. Open **Star Citizen 2 MQTT** in the App Store and click **Install**.
+4. Paste `https://github.com/PupFidget/SuitLink-2-MQTT` and click **Add**.
+5. Open **SuitLink 2 MQTT** in the App Store and click **Install**.
 6. Wait for Home Assistant Supervisor to build the container image.
 7. Open the **Configuration** tab and set `ws_token` (see Section 2).
 8. Click **Save**.
 9. Open the **Info** tab, enable **Show in sidebar**, and click **Start**.
-10. Click **Open Web UI** (or **SC2M** in the sidebar) to confirm the Ingress status page loads.
+10. Click **Open Web UI** (or **SL2M** in the sidebar) to confirm the Ingress status page loads.
 
 ---
 
@@ -80,12 +80,12 @@ log_level: info
 
 1. **Install Mosquitto Broker:** Install and start the **Mosquitto broker** App in **Settings** > **Apps** (unless using an external **MQTT Broker**).
 2. **Set Up the MQTT Integration:** Open **Settings** > **Devices & services** and confirm the built-in **MQTT** [integration](https://contributors.home-assistant.io/glossary/integration/) connects to Mosquitto.
-3. **Install Windows Telemetry Bridge:** Download and install the `.msi` from `https://github.com/PupFidget/Star-Citizen-2-MQTT/releases` on Windows 11.
+3. **Install Windows Telemetry Bridge:** Download and install the `.msi` from `https://github.com/PupFidget/SuitLink-2-MQTT/releases` on Windows 11.
 4. **Enable Star Citizen 5.0 LIVE Telemetry:** In Star Citizen, open **Options** > **Comms, FOIP, VR & Head Tracking**, set **Game Telemetry** to **Yes**, and copy the **Game Telemetry Passphrase**.
 5. **Paste the Passphrase:** Paste the **Game Telemetry Passphrase** in **Windows Telemetry Bridge** (**Server & gRPC**). It stays strictly on Windows.
 6. **Generate and Sync the Bearer Token:** Click **Generate** and **Copy** in **Windows Telemetry Bridge**, paste into `ws_token` here, restart this App, and click **Test Connection** on Windows.
 7. **Check LAN Firewall:** Allow TCP port `8765` (or your `ws_port`) from your gaming PC to Home Assistant.
-8. **Import a Lovelace Dashboard:** Copy YAML from `dashboards/` into a dashboard with **URL** path `star-citizen`.
+8. **Import the Lovelace Dashboard:** Copy YAML from `dashboards/sc_telemetry_dashboard_native.yaml` into a dashboard with **URL** path `star-citizen`.
 
 ---
 
@@ -94,10 +94,10 @@ log_level: info
 - **`401 Unauthorized` in App logs:** Match the exact **Bearer Token** between **Windows Telemetry Bridge** and `ws_token`, save, and restart the App.
 - **`429 Too Many Requests` in App logs:** Wait a few seconds for failed-auth backoff to reset.
 - **Auth Failed banner in Ingress UI:** Star Citizen rejected the **Game Telemetry Passphrase**. Copy the current passphrase from Star Citizen and paste it into **Windows Telemetry Bridge**.
-- **Entities show `Unavailable`:** Confirm **Mosquitto broker** is running and **SC2M** Ingress UI shows `MQTT Broker: Connected`.
+- **Entities show `Unavailable`:** Confirm **Mosquitto broker** is running and **SL2M** Ingress UI shows `MQTT Broker: Connected`.
 - **Game Connected, ship/pilot entities `Unavailable`:** Star Citizen sends actor and vehicle data while spawned in-world; game session and debug sensors remain visible in menus.
 - **Controls show `Unavailable`:** Enable **Game Telemetry Actions** in Star Citizen and sit in a ship seat.
-- **Test without a PC:** Click **Start Mock Simulator** in the **SC2M** Ingress UI.
+- **Test without a PC:** Click **Start simulator** in the **SL2M** Ingress UI.
 
 ---
 
@@ -116,7 +116,7 @@ log_level: info
 ## 6. Help and Bug Reports
 
 Report bugs or ask setup questions on GitHub Issues:
-https://github.com/PupFidget/Star-Citizen-2-MQTT/issues
+https://github.com/PupFidget/SuitLink-2-MQTT/issues
 
 **NOTE:** Logs automatically redact **Bearer Token** secrets, **MQTT Broker** passwords, **Game Telemetry Passphrase** values, Windows usernames, and public IP addresses (`<PUBLIC_IP_REDACTED>`), while preserving `127.0.0.1:2942`.
 
@@ -133,12 +133,12 @@ Include:
 
 This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
 
-- **SC2M Code:** MIT License (`LICENSE`).
+- **SL2M Code:** MIT License (`LICENSE`).
 - **Official CIG SDK (`sc-5.0.4`):** Star Citizen Developer Terms and Licence (`LICENSES/LicenseRef-StarCitizen-Developer-Terms.txt`, `NOTICE`, `THIRD_PARTY_LICENSES.md`).
 
 ## AI-Assisted Development
 
-Star Citizen 2 MQTT (SC2M) was developed with the assistance of large language models (LLMs) to help write, refactor, and document the Windows Bridge, Home Assistant App, and installer.
+SuitLink 2 MQTT (SL2M) was developed with the assistance of large language models (LLMs) to help write, refactor, and document the Windows Bridge, Home Assistant App, and installer.
 
 - **Human-in-the-loop:** Architecture decisions, security boundaries, and live testing against Star Citizen and Home Assistant are handled manually.
 - **No AI at runtime:** The installed software runs completely locally with zero AI services, cloud telemetry, or external API calls.

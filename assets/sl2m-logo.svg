@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" width="512" height="160" role="img" aria-label="Star Citizen 2 MQTT (SC2M)">
-  <title>Star Citizen 2 MQTT (SC2M)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" width="512" height="160" role="img" aria-label="SuitLink 2 MQTT (SL2M)">
+  <title>SuitLink 2 MQTT (SL2M)</title>
   <rect x="2" y="2" width="508" height="156" rx="24" fill="#0F172A" stroke="#1E293B" stroke-width="2" />
 
   <!-- Icon mark scaled 1.75x inside left slot -->
@@ -11,6 +11,6 @@
     <path d="M 35 8 A 20 20 0 0 1 55 28" fill="none" stroke="#18BCF2" stroke-width="4.5" stroke-linecap="round" />
   </g>
 
-  <text x="164" y="84" fill="#F8FAFC" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="3">SC2M</text>
-  <text x="166" y="122" fill="#18BCF2" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="1.5">STAR CITIZEN 2 MQTT</text>
+  <text x="164" y="84" fill="#F8FAFC" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="3">SL2M</text>
+  <text x="166" y="122" fill="#18BCF2" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="1.5">SUITLINK 2 MQTT</text>
 </svg>

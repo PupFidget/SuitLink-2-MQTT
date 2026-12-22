@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Windows multi-res .ico, Home Assistant App PNGs, and preview strips from SC2M SVGs."""
+"""Generate Windows multi-res .ico, Home Assistant App PNGs, and preview strips from SL2M SVGs."""
 
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def build_preview_strip(frames_by_size: dict[int, Image.Image], preview_path: Pa
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[1]
-    parser = argparse.ArgumentParser(description="Build SC2M raster icons from vector SVGs.")
+    parser = argparse.ArgumentParser(description="Build SL2M raster icons from vector SVGs.")
     parser.add_argument(
         "--preview",
         type=Path,
@@ -92,8 +92,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    icon_svg = repo_root / "assets" / "sc2m-icon.svg"
-    logo_svg = repo_root / "assets" / "sc2m-logo.svg"
+    icon_svg = repo_root / "assets" / "sl2m-icon.svg"
+    logo_svg = repo_root / "assets" / "sl2m-logo.svg"
     ico_out = (
         repo_root
         / "windows-app"

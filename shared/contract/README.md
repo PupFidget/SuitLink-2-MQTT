@@ -1,4 +1,4 @@
-# Star Citizen 2 MQTT (SC2M) Shared Contract (`v2.0.0`)
+# SuitLink 2 MQTT (SL2M) Shared Contract (`v2.0.0`)
 
 Machine-readable contract files shared between `pc-bridge/`, `ha-app/`, and `windows-app/`:
 

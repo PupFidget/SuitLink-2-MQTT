@@ -1,20 +1,20 @@
-# Star Citizen 2 MQTT (SC2M)
+# SuitLink 2 MQTT (SL2M)
 
 <p>
   <a>
-    <img src="assets/sc2m-logo.svg" alt="Star Citizen 2 MQTT (SC2M)" width="360">
+    <img src="assets/sl2m-logo.svg" alt="SuitLink 2 MQTT (SL2M)" width="360">
   </a>
 </p>
 
-[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FPupFidget%2FStar-Citizen-2-MQTT)
+[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FPupFidget%2FSuitLink-2-MQTT)
 
-**Star Citizen 2 MQTT** (**SC2M**) streams Star Citizen 5.0 LIVE telemetry to Home Assistant through MQTT Discovery.
+**SuitLink 2 MQTT** (**SL2M**) streams Star Citizen 5.0 LIVE telemetry to Home Assistant through MQTT Discovery.
 It runs as two components: **Windows Telemetry Bridge** and **Home Assistant App**.
-SC2M uses the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `sc.game.telemetry.v1`).
+SL2M uses the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `sc.game.telemetry.v1`).
 
 ## Quick Start
 
-1. Add this repository to Home Assistant and install **Star Citizen 2 MQTT**. See [Installation Guide](docs/INSTALL.md).
+1. Add this repository to Home Assistant and install **SuitLink 2 MQTT**. See [Installation Guide](docs/INSTALL.md).
 2. Generate a 256-bit **Bearer Token** and save it in the **Home Assistant App** `ws_token` option.
 3. Download and install the **Windows Telemetry Bridge** `.msi` on Windows 11.
 4. Start Star Citizen 5.0 LIVE and open **Options** > **Comms, FOIP, VR & Head Tracking**.
@@ -23,7 +23,7 @@ SC2M uses the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `s
 7. Paste the **Game Telemetry Passphrase** into the passphrase field for `127.0.0.1:2942`.
 8. Enter your Home Assistant host, port, and **Bearer Token**.
 9. Click **Save & Apply** and then click **Start**.
-10. Import a Lovelace dashboard from `dashboards/`. See [Configuration and Setup Guide](docs/SETUP.md).
+10. Import the Lovelace dashboard from `dashboards/sc_telemetry_dashboard_native.yaml`. See [Configuration and Setup Guide](docs/SETUP.md).
 
 ## Table of Contents
 
@@ -48,21 +48,21 @@ SC2M uses the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `s
 - Forwards `26` allowlisted ship and pilot controls triggered by deliberate player input.
 - Packages a Windows 11 Fluent GUI, system tray icon, and per-user `.msi` installer.
 - Includes a Mock Simulator and JSONL record/replay mode for testing at any time.
-- Serves the **SC2M** Ingress status page inside Home Assistant.
+- Serves the **SL2M** Ingress status page inside Home Assistant.
 
 ### Architecture
 
 <p>
   <a>
-    <img src="assets/architecture-flowchart.png" alt="Star Citizen 2 MQTT (SC2M) Architecture Flowchart">
+    <img src="assets/architecture-flowchart.png" alt="SuitLink 2 MQTT (SL2M) Architecture Flowchart">
   </a>
 </p>
 
 The system runs across two devices on your local network: your Windows PC and your Home Assistant host.
 
 1. **Windows PC (Game to Bridge):** Star Citizen 5.0 LIVE streams authenticated gRPC telemetry on `127.0.0.1:2942` to **Windows Telemetry Bridge** (GUI, system tray, and bundled worker).
-2. **LAN Link (Bridge to Home Assistant):** **Windows Telemetry Bridge** sends normalized telemetry to **Home Assistant App** (**SC2M**) over WebSocket (`ws://` or `wss://`) on port `8765`, authenticated with a **Bearer Token**.
-3. **Home Assistant (App to Dashboards):** **Home Assistant App** (**SC2M**) publishes MQTT Discovery entities and Last Will and Testament (LWT) availability through the **MQTT Broker** to dashboards, and serves the Ingress UI on port `8099`.
+2. **LAN Link (Bridge to Home Assistant):** **Windows Telemetry Bridge** sends normalized telemetry to **Home Assistant App** (**SL2M**) over WebSocket (`ws://` or `wss://`) on port `8765`, authenticated with a **Bearer Token**.
+3. **Home Assistant (App to Dashboards):** **Home Assistant App** (**SL2M**) publishes MQTT Discovery entities and Last Will and Testament (LWT) availability through the **MQTT Broker** to dashboards, and serves the Ingress UI on port `8099`.
 4. **Return Path (Ship Controls):** Switch and button commands from deliberate player input travel from Home Assistant back through **Home Assistant App** and **Windows Telemetry Bridge** to Star Citizen.
 
 ## Notable Supported Sensors and Controls
@@ -108,18 +108,18 @@ The system runs across two devices on your local network: your Windows PC and yo
 
 Add this repository to Home Assistant with one click or by URL.
 
-[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FPupFidget%2FStar-Citizen-2-MQTT)
+[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FPupFidget%2FSuitLink-2-MQTT)
 
 Repository URL:
 
 ```text
-https://github.com/PupFidget/Star-Citizen-2-MQTT
+https://github.com/PupFidget/SuitLink-2-MQTT
 ```
 
 1. Open Home Assistant and select **Settings** > **Apps**.
 2. Select **Install app**.
 3. Open the top-right three-dot menu and select **Repositories**.
-4. Paste `https://github.com/PupFidget/Star-Citizen-2-MQTT` and click **Add**.
+4. Paste `https://github.com/PupFidget/SuitLink-2-MQTT` and click **Add**.
 
 ## Documentation Index
 
@@ -133,8 +133,7 @@ https://github.com/PupFidget/Star-Citizen-2-MQTT
 | [HAOS Deployment Guide](docs/haos-pi5-deployment.md) | Local `/addons` deployment, Ingress checks, and dashboard import on HAOS. |
 | [PC Bridge CLI Guide](docs/windows-pc-setup.md) | Run `pc-bridge` from Python source, generate proto stubs, and use record/replay or direct MQTT. |
 | [Shared Contract Specification](shared/contract/README.md) | WebSocket envelope schema (`2.0.0`), MQTT topics, availability lifecycle, and allowlist rules. |
-| [Material Dashboard](dashboards/sc_telemetry_dashboard.yaml) | Lovelace Sections dashboard using Material cards and `m3r:` / `m3rf:` icons. |
-| [Native Dashboard](dashboards/sc_telemetry_dashboard_native.yaml) | Lovelace Sections dashboard using standard Home Assistant cards and `mdi:` icons. |
+| [Lovelace Dashboard](dashboards/sc_telemetry_dashboard_native.yaml) | Lovelace Sections dashboard using standard Home Assistant cards and `mdi:` icons. |
 | [Installer Build Script](windows-installer/build-installer.ps1) | Script to generate proto stubs, build the worker, and package the per-user `.msi`. |
 
 ## Troubleshooting Summary
@@ -149,12 +148,12 @@ https://github.com/PupFidget/Star-Citizen-2-MQTT
 
 This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
 
-- **SC2M Code:** Licensed under the MIT License. See [LICENSE](LICENSE).
+- **SL2M Code:** Licensed under the MIT License. See [LICENSE](LICENSE).
 - **Official CIG SDK (`sc-5.0.4`):** Unmodified `.proto` schemas under `proto/sc/game/telemetry/v1/` are governed by the Star Citizen Developer Terms and Licence. See [LICENSES/LicenseRef-StarCitizen-Developer-Terms.txt](LICENSES/LicenseRef-StarCitizen-Developer-Terms.txt), [NOTICE](NOTICE), and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## AI-Assisted Development
 
-Star Citizen 2 MQTT (SC2M) was developed with the assistance of large language models (LLMs) to help write, refactor, and document the Windows Bridge, Home Assistant App, and installer.
+SuitLink 2 MQTT (SL2M) was developed with the assistance of large language models (LLMs) to help write, refactor, and document the Windows Bridge, Home Assistant App, and installer.
 
 - **Human-in-the-loop:** Architecture decisions, security boundaries, and live testing against Star Citizen and Home Assistant are handled manually.
 - **No AI at runtime:** The installed software runs completely locally with zero AI services, cloud telemetry, or external API calls.

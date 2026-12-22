@@ -1,7 +1,7 @@
-Star Citizen 2 MQTT (SC2M)
+SuitLink 2 MQTT (SL2M)
 Copyright (c) 2026 Star Citizen Telemetry Bridge Contributors
 
-This project's own source code, scripts, documentation, and custom SC2M vector
+This project's own source code, scripts, documentation, and custom SL2M vector
 icons are licensed under the MIT License (see LICENSE).
 
 This repository includes unmodified Protocol Buffers schema files copied from

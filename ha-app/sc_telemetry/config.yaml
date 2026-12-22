@@ -1,8 +1,8 @@
-name: "Star Citizen 2 MQTT"
-description: "Star Citizen 2 MQTT (SC2M) for Star Citizen 5.0 LIVE (SDK sc-5.0.4): receives PC telemetry over WebSocket, publishes MQTT Discovery, and serves an Ingress UI."
-version: "2.0.3"
+name: "SuitLink 2 MQTT"
+description: "SuitLink 2 MQTT (SL2M) for Star Citizen 5.0 LIVE (SDK sc-5.0.4): receives PC telemetry over WebSocket, publishes MQTT Discovery, and serves an Ingress UI."
+version: "2.1.0"
 slug: "sc_telemetry"
-url: "https://github.com/PupFidget/Star-Citizen-2-MQTT"
+url: "https://github.com/PupFidget/SuitLink-2-MQTT"
 init: false
 arch:
   - amd64
@@ -12,7 +12,7 @@ boot: auto
 ingress: true
 ingress_port: 8099
 panel_icon: "mdi:space-station"
-panel_title: "SC2M"
+panel_title: "SL2M"
 ports:
   "8765/tcp": 8765
 ports_description:

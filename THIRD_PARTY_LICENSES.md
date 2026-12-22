@@ -1,8 +1,8 @@
 # Third-Party Licenses
 
-## Star Citizen 2 MQTT (SC2M)
+## SuitLink 2 MQTT (SL2M)
 
-SC2M's original source code, Home Assistant App, Windows 11 desktop app,
+SL2M's original source code, Home Assistant App, Windows 11 desktop app,
 installer scripts, documentation, and custom geometric SVG icons are licensed
 under the **MIT License**. See [LICENSE](LICENSE).
 

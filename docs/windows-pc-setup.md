@@ -1,6 +1,6 @@
-# Star Citizen 2 MQTT (SC2M) — PC Bridge CLI & Developer Setup
+# SuitLink 2 MQTT (SL2M) — PC Bridge CLI & Developer Setup
 
-**NOTE:** Standard Windows 11 users should install the pre-built **Star Citizen 2 MQTT** `.msi` app, which bundles .NET 9 and the worker executable. See [Installation Guide](INSTALL.md).
+**NOTE:** Standard Windows 11 users should install the pre-built **SuitLink 2 MQTT** `.msi` app, which bundles .NET 9 and the worker executable. See [Installation Guide](INSTALL.md).
 
 Use this guide to run `pc-bridge` from Python source on Windows 11 for development, CLI automation, record/replay testing, or standalone direct-to-MQTT mode.
 
@@ -13,7 +13,7 @@ Use this guide to run `pc-bridge` from Python source on Windows 11 for developme
 - **OS:** Windows 11 (x64)
 - **Python:** Python 3.12+ with the Windows `py` launcher (`py -3.12 --version`)
 - **Star Citizen:** **5.0 LIVE** installed via the RSI Launcher
-- **Home Assistant App:** **Star Citizen 2 MQTT** running on Home Assistant OS with `ws_token` configured
+- **Home Assistant App:** **SuitLink 2 MQTT** running on Home Assistant OS with `ws_token` configured
 
 ---
 

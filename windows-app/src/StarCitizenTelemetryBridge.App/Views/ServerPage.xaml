@@ -276,7 +276,7 @@
                             Maximum="65535"
                             Minimum="1"
                             SpinButtonPlacementMode="Inline"
-                            ToolTip="WebSocket port configured in the Star Citizen 2 MQTT HA App (default: 8765)."
+                            ToolTip="WebSocket port configured in the SuitLink 2 MQTT HA App (default: 8765)."
                             Value="{Binding WsPort, Mode=TwoWay}" />
                     </WrapPanel>
                 </StackPanel>

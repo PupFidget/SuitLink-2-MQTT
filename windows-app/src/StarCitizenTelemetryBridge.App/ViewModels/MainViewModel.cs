@@ -198,7 +198,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
     [ObservableProperty] private bool _showStarCitizenRestartWarning;
     [ObservableProperty] private string _starCitizenRestartWarningText = "";
     [ObservableProperty] private bool _isGrpcPortListening;
-    [ObservableProperty] private string _trayTooltipText = "Star Citizen 2 MQTT (SC2M) — Stopped";
+    [ObservableProperty] private string _trayTooltipText = "SuitLink 2 MQTT (SL2M) — Stopped";
 
     // Live worker telemetry status
     [ObservableProperty] private bool _isBridgeRunning;
@@ -822,7 +822,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
         IsBridgeRunning = false;
         BridgeStateLabel = "Stopped";
         HaConnectionLabel = "Disconnected";
-        TrayTooltipText = "SC2M — Stopped";
+        TrayTooltipText = "SL2M — Stopped";
         SaveFeedbackMessage = "Bridge stopped.";
         RefreshChecklist();
     }
@@ -865,7 +865,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
         var secrets = new[] { WsToken, MqttPassword, TelemetryPassphrase };
         var exportLanMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var sb = new StringBuilder();
-        sb.AppendLine("=== Star Citizen 2 MQTT (SC2M) Diagnostics (Redacted) ===");
+        sb.AppendLine("=== SuitLink 2 MQTT (SL2M) Diagnostics (Redacted) ===");
         sb.AppendLine($"Bridge: {BridgeStateLabel} | SDK: {SdkVersion} | State: {ConnectionState} | Game: {GameStateLabel} | HA WS: {HaConnectionLabel} ({FrameRateHz:0.0} Hz)");
         sb.AppendLine($"gRPC Status: {GrpcConfigStatusLine}");
         sb.AppendLine($"Config: {ConfigStore.ExportRedactedJson(CollectSettings())}");
@@ -944,7 +944,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
                 AuthErrorMessage = string.IsNullOrWhiteSpace(ev.AuthError)
                     ? "Star Citizen rejected the Game Telemetry Passphrase. Copy the current passphrase from Options → Comms, FOIP, VR & Head Tracking and click Save & Apply."
                     : ScrubLive(ev.AuthError, secrets);
-                TrayTooltipText = "SC2M — Auth Failed (Check Passphrase)";
+                TrayTooltipText = "SL2M — Auth Failed (Check Passphrase)";
             }
             else
             {
@@ -960,12 +960,12 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
                         : "Waiting for Star Citizen (:2942)",
                 };
                 TrayTooltipText = !ev.Running
-                    ? "SC2M — Stopped"
+                    ? "SL2M — Stopped"
                     : ev.GameConnected
-                        ? "SC2M — Connected (5.0 LIVE)"
+                        ? "SL2M — Connected (5.0 LIVE)"
                         : ev.ConnectionState == "telemetry_disabled"
-                            ? "SC2M — Telemetry Disabled In-Game"
-                            : "SC2M — Waiting for Star Citizen";
+                            ? "SL2M — Telemetry Disabled In-Game"
+                            : "SL2M — Waiting for Star Citizen";
             }
 
             HaConnectionLabel = ev.WsConnected ? "Connected (Authenticated)" : (ev.MqttConnected ? "Connected (MQTT)" : "Connecting / Offline");
@@ -1010,7 +1010,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
             IsBridgeRunning = false;
             BridgeStateLabel = exitCode == 0 ? "Stopped" : $"Exited ({exitCode})";
             HaConnectionLabel = "Disconnected";
-            TrayTooltipText = exitCode == 0 ? "SC2M — Stopped" : $"SC2M — Exited ({exitCode})";
+            TrayTooltipText = exitCode == 0 ? "SL2M — Stopped" : $"SL2M — Exited ({exitCode})";
             RefreshChecklist();
         });
     }

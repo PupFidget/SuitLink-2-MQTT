@@ -105,13 +105,13 @@ class TelemetryAppRunner:
     async def start(self) -> None:
         loop = asyncio.get_running_loop()
         self.mqtt_publisher.set_event_loop(loop)
-        logger.info("Starting Star Citizen 2 MQTT (SC2M) App v%s config=%s", self._config.app_version, self._config.redacted_dict())
+        logger.info("Starting SuitLink 2 MQTT (SL2M) App v%s config=%s", self._config.app_version, self._config.redacted_dict())
         self.mqtt_publisher.start()
         await self.ws_server.start()
         await self.ingress_server.start()
 
     async def stop(self) -> None:
-        logger.info("Shutting down Star Citizen 2 MQTT (SC2M) App")
+        logger.info("Shutting down SuitLink 2 MQTT (SL2M) App")
         await self.mock_simulator.stop()
         await self.ingress_server.stop()
         await self.ws_server.stop()

@@ -31,7 +31,7 @@ public partial class App : Application
         _ = WriteRedactedCrashLog("UI DispatcherUnhandledException", e.Exception);
         MessageBox.Show(
             $"An unexpected error occurred:\n{PrivacyScrubber.Scrub(e.Exception.Message, GetActiveSecrets(), scrubLanIps: true)}\n\nDetails were saved to:\n%APPDATA%\\StarCitizenTelemetryBridge\\crash.log",
-            "Star Citizen 2 MQTT (SC2M) Error",
+            "SuitLink 2 MQTT (SL2M) Error",
             MessageBoxButton.OK,
             MessageBoxImage.Error);
     }

@@ -1,6 +1,6 @@
-# Star Citizen 2 MQTT (SC2M) — Supported Sensors and Controls
+# SuitLink 2 MQTT (SL2M) — Supported Sensors and Controls
 
-SC2M exposes **158** Home Assistant entities (**132** sensors and diagnostics + **26** allowlisted controls) derived from the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `sc.game.telemetry.v1`).
+SL2M exposes **158** Home Assistant entities (**132** sensors and diagnostics + **26** allowlisted controls) derived from the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `sc.game.telemetry.v1`).
 
 Entities are grouped under two Home Assistant devices: **Star Citizen Active Ship** and **Star Citizen Pilot**.
 
