@@ -50,6 +50,12 @@ SL2M uses the official Cloud Imperium Games Telemetry SDK (`sc-5.0.4`, schema `s
 - Includes a Mock Simulator and JSONL record/replay mode for testing at any time.
 - Serves the **SL2M** Ingress status page inside Home Assistant.
 
+<p>
+  <a>
+    <img src="assets/sl2m-windows-app.png" alt="SuitLink 2 MQTT (SL2M) Windows 11 Overview screen showing active telemetry bridge and authenticated Home Assistant WebSocket connection">
+  </a>
+</p>
+
 ### Architecture
 
 <p>
