@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.1] - 2026-12-30
+
+### Fixed
+
+- Fixed Mock Telemetry Mode (`flight_cycle`) rapidly cycling ship entities to `Unavailable` every 2.4 seconds by keeping `flight_cycle` continuously seated with smooth, finite flight and Quantum Travel telemetry and preserving toggled switch states (moved the short on-foot/sentinel test cycle to a dedicated `seat_cycle` scenario).
+- Hot-switched Mock Mode and scenario changes in `pc-bridge` IPC (`update_config`) without tearing down and reconnecting the Home Assistant WebSocket.
+
+### Changed
+
+- Lowered default mock telemetry generation rate (`mock_hz`) from `10.0 Hz` to `2.0 Hz` across `pc-bridge` and the Windows 11 app.
+- Redesigned the native Home Assistant Lovelace dashboard (`dashboards/sc_telemetry_dashboard_native.yaml`) into three focused 3-column Sections views (`Cockpit`, `Pilot & Mission`, `Systems & Session`), placing everyday ship controls alongside live vitals and omitting low-frequency diagnostic/UI-toggle clutter.
+
 ## [2.1.0] - 2026-12-22
 
 ### Changed
@@ -203,6 +215,7 @@
 - **Windows 11 Desktop App & Per-User Installer (`windows-app/`, `windows-installer/`):** `.NET 9` Fluent UI + System Tray configuration app, 256-bit CSPRNG Bearer Token generator with DPAPI encryption, atomic `USER.cfg` editor, PyInstaller `--onedir` (`upx=False`) bundled worker, and WiX per-user `.msi` installer.
 - **Dashboards, Tests & CI (`dashboards/`, `tests/`, `.github/workflows/release.yml`):** Material Symbols and pure-native Lovelace Sections dashboards, Dockerized end-to-end integration tests, `pip-audit` and NuGet vulnerability audits, `.gitignore` hardening, and automated GitHub Releases.
 
+[2.1.1]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...v2.1.0
 [2.0.3]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...main
 [2.0.2]: https://github.com/PupFidget/SuitLink-2-MQTT/compare/v2.0.0...main

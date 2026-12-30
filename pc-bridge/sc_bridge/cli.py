@@ -134,7 +134,7 @@ class MockSourceAdapter:
 @dataclass
 class BridgeConfig:
     mock: bool = False
-    mock_hz: float = 10.0
+    mock_hz: float = 2.0
     mock_scenario: str = "flight_cycle"
     transport: str = "ws"
     ws_url: str = "ws://127.0.0.1:8765/ws"
@@ -500,7 +500,7 @@ class BridgeRunner:
         *,
         scenario: Any = None,
     ) -> dict[str, Any]:
-        supported_scenarios = {"flight_cycle", "5x_cycle", "on_foot", "vitals_alert", "high_rate"}
+        supported_scenarios = {"flight_cycle", "seat_cycle", "5x_cycle", "on_foot", "vitals_alert", "high_rate"}
         requested_scenario: str | None = None
         if scenario is not None:
             candidate = str(scenario).strip().lower()
@@ -791,13 +791,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--mock-hz",
         type=float,
-        default=_env_float("SC_MOCK_HZ", 10.0),
-        help="Frame generation rate in --mock mode (default: 10.0)",
+        default=_env_float("SC_MOCK_HZ", 2.0),
+        help="Frame generation rate in --mock mode (default: 2.0)",
     )
     parser.add_argument(
         "--mock-scenario",
         default=os.environ.get("SC_MOCK_SCENARIO", "flight_cycle"),
-        help="Mock scenario (flight_cycle, on_foot, vitals_alert, high_rate)",
+        help="Mock scenario (flight_cycle, seat_cycle, on_foot, vitals_alert, high_rate)",
     )
     parser.add_argument(
         "--transport",

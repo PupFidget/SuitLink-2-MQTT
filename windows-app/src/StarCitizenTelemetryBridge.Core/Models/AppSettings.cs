@@ -45,7 +45,7 @@ public sealed class AppSettings
     // Testing & diagnostics
     public bool MockMode { get; set; } = false;
     public string MockScenario { get; set; } = "flight_cycle";
-    public double MockHz { get; set; } = 10.0;
+    public double MockHz { get; set; } = 2.0;
     public string RecordPath { get; set; } = "";
     public string ReplayPath { get; set; } = "";
     public double ReplaySpeed { get; set; } = 1.0;

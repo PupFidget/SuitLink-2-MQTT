@@ -11,7 +11,7 @@ import traceback
 from typing import Any, TextIO
 
 from . import PATCH_MODE, SDK_VERSION, __version__
-from .cli import BridgeConfig, BridgeRunner
+from .cli import BridgeConfig, BridgeRunner, MockSourceAdapter
 from .privacy import RedactingLogFilter
 
 MAX_IPC_LINE_BYTES = 65536
@@ -50,7 +50,7 @@ class _JsonStdoutLogHandler(logging.Handler):
 def _config_from_dict(data: dict[str, Any]) -> BridgeConfig:
     return BridgeConfig(
         mock=bool(data.get("mock", False)),
-        mock_hz=float(data.get("mock_hz", 10.0)),
+        mock_hz=float(data.get("mock_hz", 2.0)),
         mock_scenario=str(data.get("mock_scenario", "flight_cycle")),
         transport=str(data.get("transport", "ws")),
         ws_url=str(data.get("ws_url", "ws://127.0.0.1:8765/ws")),
@@ -202,14 +202,16 @@ class IpcWorkerController:
                 return True
 
             cur = self._runner.config
+            want_mock = bool(cfg.get("mock", cur.mock))
+            want_scenario = str(cfg.get("mock_scenario", cur.mock_scenario))
+            primary_is_mock = isinstance(self._runner._primary_source, MockSourceAdapter)
             needs_restart = any(
                 [
                     str(cfg.get("transport", cur.transport)) != cur.transport,
                     str(cfg.get("ws_url", cur.ws_url)) != cur.ws_url,
                     str(cfg.get("ws_token", cur.ws_token)) != cur.ws_token,
                     (cfg.get("ws_ca_cert") or None) != cur.ws_ca_cert,
-                    bool(cfg.get("mock", cur.mock)) != cur.mock,
-                    str(cfg.get("mock_scenario", cur.mock_scenario)) != cur.mock_scenario,
+                    primary_is_mock and not want_mock,
                     str(cfg.get("grpc_target", cur.grpc_target)) != cur.grpc_target,
                     str(cfg.get("telemetry_passphrase", cur.telemetry_passphrase)) != cur.telemetry_passphrase,
                     str(cfg.get("mqtt_host", cur.mqtt_host)) != cur.mqtt_host,
@@ -227,6 +229,16 @@ class IpcWorkerController:
                 scrub_lan = bool(cfg.get("scrub_lan_ips", cur.scrub_lan_ips))
                 self._redactor.update_scrub_lan_ips(scrub_lan)
                 cur.scrub_lan_ips = scrub_lan
+                if want_mock != cur.mock or (want_mock and want_scenario != cur.mock_scenario):
+                    await self._runner._handle_mock_mode_switch(
+                        "ipc-update",
+                        "bridge_control",
+                        None,
+                        want_mock,
+                        scenario=want_scenario,
+                    )
+                    cur.mock = want_mock
+                    cur.mock_scenario = want_scenario
                 await self._runner.update_runtime_config(
                     max_hz=cfg.get("max_hz"),
                     expose_uec_balance=cfg.get("expose_uec_balance"),

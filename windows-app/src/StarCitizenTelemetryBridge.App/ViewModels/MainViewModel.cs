@@ -400,7 +400,7 @@ public sealed partial class MainViewModel : ObservableObject, IAsyncDisposable
             DisabledControls = disabledControls,
             MockMode = MockMode,
             MockScenario = MockScenario,
-            MockHz = 10.0,
+            MockHz = 2.0,
             RecordPath = RecordPath.Trim(),
             ReplayPath = ReplayPath.Trim(),
             ReplaySpeed = Math.Clamp(ReplaySpeed, 0.0, 10.0),

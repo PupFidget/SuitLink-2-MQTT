@@ -5,7 +5,7 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$Version = "2.1.0",
+    [string]$Version = "2.1.1",
 
     [Parameter()]
     [switch]$SkipProtoCodegen

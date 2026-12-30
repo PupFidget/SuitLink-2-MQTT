@@ -11,6 +11,7 @@ from . import PATCH_MODE
 _SCENARIO_ALIASES = {
     "default": "flight_cycle",
     "flight_cycle": "flight_cycle",
+    "seat_cycle": "seat_cycle",
     "5x": "flight_cycle",
     "5x_cycle": "flight_cycle",
     "on_foot": "on_foot",
@@ -26,6 +27,7 @@ class MockTelemetrySource:
         canonical = _SCENARIO_ALIASES.get(scenario.lower(), scenario.lower())
         if canonical not in {
             "flight_cycle",
+            "seat_cycle",
             "on_foot",
             "vitals_alert",
             "high_rate",
@@ -175,6 +177,8 @@ class MockTelemetrySource:
         idx = self._tick
         self._tick += 1
 
+        if self.scenario == "seat_cycle":
+            return self._build_seat_cycle_frame(idx)
         if self.scenario == "on_foot":
             return self._build_on_foot_frame(idx)
         if self.scenario == "vitals_alert":
@@ -236,6 +240,47 @@ class MockTelemetrySource:
         return contract
 
     def _build_cycle_frame(self, idx: int) -> dict[str, Any]:
+        events: list[dict[str, str]] = []
+        if idx == 0:
+            events.append({"type": "GAME_EVENT_TYPE_ACTOR_SPAWN"})
+            if self._state["seated_override"] is not False:
+                events.append({"type": "GAME_EVENT_TYPE_ACTOR_ENTER_SEAT"})
+
+        if self._state["seated_override"] is False:
+            frame = self._base_actor_only_frame(
+                idx,
+                locomotion="ACTOR_LOCOMOTION_STATE_ON_FOOT",
+                external_temp=21.5,
+            )
+            if events:
+                frame["events"] = {"events": events}
+            return frame
+
+        speed = round(140.0 + 45.0 * math.sin(idx * 0.2), 2)
+        altitude = round(1250.0 + 180.0 * math.cos(idx * 0.12), 2)
+        radar_alt = round(max(25.0, altitude - 750.0), 2)
+        gear = f"VEHICLE_COMPONENT_DEPLOYMENT_STATE_{self._state['gear']}"
+        lights = bool(self._state["lights_enabled"])
+        boost_engaged = (idx % 60) in range(25, 31)
+        qt_traveling = (idx % 80) in range(50, 62)
+
+        frame = self._base_seated_frame(
+            idx=idx,
+            is_landed=False,
+            gear=gear,
+            lights_enabled=lights,
+            speed=speed,
+            altitude=altitude,
+            radar_altitude=radar_alt,
+            boost_engaged=boost_engaged,
+            boost_critical=False,
+            qt_traveling=qt_traveling,
+        )
+        if events:
+            frame["events"] = {"events": events}
+        return frame
+
+    def _build_seat_cycle_frame(self, idx: int) -> dict[str, Any]:
         phase = idx % 24
         events: list[dict[str, str]] = []
 
@@ -503,9 +548,9 @@ class MockTelemetrySource:
                 "state": "QUANTUM_TRAVEL_STATE_TRAVELING" if qt_traveling else "QUANTUM_TRAVEL_STATE_IDLE",
                 "spool_ratio": 1.0 if qt_traveling else 0.0,
                 "calibration_ratio": 1.0 if qt_traveling else 0.0,
-                "destination": {"id": "microtech", "display_name": "microTech"} if qt_traveling else None,
-                "eta_seconds": 42.0 if qt_traveling else None,
-                "remaining_distance_m": 12350000000.0 if qt_traveling else None,
+                "destination": {"id": "microtech", "display_name": "microTech"},
+                "eta_seconds": 42.0 if qt_traveling else 0.0,
+                "remaining_distance_m": 12350000000.0 if qt_traveling else 0.0,
             },
         }
 

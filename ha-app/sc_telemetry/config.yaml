@@ -1,6 +1,6 @@
 name: "SuitLink 2 MQTT"
 description: "SuitLink 2 MQTT (SL2M) for Star Citizen 5.0 LIVE (SDK sc-5.0.4): receives PC telemetry over WebSocket, publishes MQTT Discovery, and serves an Ingress UI."
-version: "2.1.0"
+version: "2.1.1"
 slug: "sc_telemetry"
 url: "https://github.com/PupFidget/SuitLink-2-MQTT"
 init: false

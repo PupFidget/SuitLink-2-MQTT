@@ -1,10 +1,10 @@
 title: SuitLink 2 MQTT (SL2M)
 views:
-  - title: Flight & Ship
-    path: flight-ship
+  - title: Cockpit
+    path: cockpit
     icon: mdi:rocket-launch
     type: sections
-    max_columns: 4
+    max_columns: 3
     badges:
       - type: entity
         entity: sensor.sc_ship_name
@@ -17,10 +17,10 @@ views:
         show_state: true
         icon: mdi:swap-horizontal-bold
       - type: entity
-        entity: binary_sensor.sc_ship_landed
+        entity: sensor.sc_pilot_location
         show_name: true
         show_state: true
-        icon: mdi:airplane-landing
+        icon: mdi:map-marker
       - type: entity
         entity: sensor.sc_bridge_connection_state
         show_name: true
@@ -30,157 +30,13 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Navigation & Ship Identity
+            heading: Ship Vitals
             heading_style: title
-            icon: mdi:rocket-launch
-          - type: shortcut
-            label: Pilot Vitals
-            icon: mdi:heart-pulse
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/pilot-vitals
-            grid_options:
-              columns: 6
-          - type: shortcut
-            label: Controls
-            icon: mdi:tune
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/controls-diagnostics
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_name
-            name: Active Ship
-            icon: mdi:rocket
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_class
-            name: Class
-            icon: mdi:tag-outline
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_manufacturer
-            name: Manufacturer
-            icon: mdi:factory
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_type
-            name: Vehicle Type
-            icon: mdi:space-station
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_master_mode
-            name: Master Mode
-            icon: mdi:swap-horizontal-bold
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_master_mode_spooled
-            name: Quantum Spooled
-            icon: mdi:flash
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Flight Instruments
-            heading_style: title
-            icon: mdi:speedometer
-          - type: gauge
-            entity: sensor.sc_ship_speed
-            name: Speed
-            min: 0
-            max: 1400
-            needle: true
-            grid_options:
-              columns: 6
-              rows: 3
-          - type: gauge
-            entity: sensor.sc_ship_g_force
-            name: G-Force
-            min: 0
-            max: 12
-            needle: true
-            severity:
-              green: 0
-              yellow: 5
-              red: 8
-            grid_options:
-              columns: 6
-              rows: 3
-          - type: tile
-            entity: sensor.sc_ship_vertical_speed
-            name: Vertical Speed
-            icon: mdi:speedometer-medium
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_heading
-            name: Heading
-            icon: mdi:compass
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_altitude
-            name: Sea-Level Altitude
-            icon: mdi:altimeter
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_radar_altitude
-            name: Radar Altitude
-            icon: mdi:radar
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_atmospheric_density
-            name: Air Density
-            icon: mdi:weather-windy
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_landed
-            name: Landed
-            icon: mdi:airplane-landing
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Fuel, Boost & Protection
-            heading_style: title
-            icon: mdi:gas-station
-          - type: gauge
-            entity: sensor.sc_ship_hydrogen_fuel
-            name: Hydrogen Fuel
-            min: 0
-            max: 100
-            severity:
-              red: 0
-              yellow: 20
-              green: 40
-            grid_options:
-              columns: 6
-              rows: 3
-          - type: gauge
-            entity: sensor.sc_ship_quantum_fuel
-            name: Quantum Fuel
-            min: 0
-            max: 100
-            severity:
-              red: 0
-              yellow: 20
-              green: 40
-            grid_options:
-              columns: 6
-              rows: 3
+            icon: mdi:shield-airplane
+            badges:
+              - type: entity
+                entity: binary_sensor.sc_ship_landed
+                show_state: true
           - type: gauge
             entity: sensor.sc_ship_shields_level
             name: Shields
@@ -202,6 +58,30 @@ views:
               red: 0
               yellow: 35
               green: 70
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.sc_ship_hydrogen_fuel
+            name: Hydrogen Fuel
+            min: 0
+            max: 100
+            severity:
+              red: 0
+              yellow: 20
+              green: 40
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.sc_ship_quantum_fuel
+            name: Quantum Fuel
+            min: 0
+            max: 100
+            severity:
+              red: 0
+              yellow: 20
+              green: 40
             grid_options:
               columns: 6
               rows: 3
@@ -229,9 +109,56 @@ views:
             icon: mdi:shield-half-full
             grid_options:
               columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Flight & Quantum
+            heading_style: title
+            icon: mdi:speedometer
+          - type: gauge
+            entity: sensor.sc_ship_speed
+            name: Speed
+            min: 0
+            max: 1400
+            needle: true
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: gauge
+            entity: sensor.sc_ship_g_force
+            name: G-Force
+            min: 0
+            max: 12
+            needle: true
+            severity:
+              green: 0
+              yellow: 5
+              red: 8
+            grid_options:
+              columns: 6
+              rows: 3
+          - type: tile
+            entity: sensor.sc_ship_altitude
+            name: Altitude
+            icon: mdi:altimeter
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_ship_heading
+            name: Heading
+            icon: mdi:compass
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_ship_boost_reserves
+            name: Boost Reserves
+            icon: mdi:battery-high
+            grid_options:
+              columns: 6
           - type: tile
             entity: sensor.sc_ship_qt_state
-            name: QT State
+            name: Quantum State
             icon: mdi:transit-connection-variant
             grid_options:
               columns: 6
@@ -242,356 +169,109 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.sc_ship_qt_spool
-            name: QT Spool
-            icon: mdi:atom
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_qt_calibration
-            name: QT Calibration
-            icon: mdi:crosshairs-gps
-            grid_options:
-              columns: 6
-          - type: tile
             entity: sensor.sc_ship_qt_eta
             name: QT ETA
             icon: mdi:timer-outline
             grid_options:
               columns: 6
-          - type: tile
-            entity: sensor.sc_ship_qt_remaining_distance
-            name: QT Distance Left
-            icon: mdi:map-marker-path
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_boost_reserves
-            name: Boost Reserves
-            icon: mdi:battery-high
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_boost_output
-            name: Boost Output
-            icon: mdi:fire
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_boost_engaged
-            name: Boost Engaged
-            icon: mdi:fire
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_boost_critical
-            name: Boost Critical
-            icon: mdi:alert
-            grid_options:
-              columns: 6
 
       - type: grid
         cards:
           - type: heading
-            heading: Doors, Gear & Lights
+            heading: Quick Controls
             heading_style: title
-            icon: mdi:door-open
+            icon: mdi:toggle-switch
           - type: tile
-            entity: sensor.sc_ship_doors_open
-            name: Doors Open
-            icon: mdi:door-open
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_doors_lock
-            name: Doors Lock
-            icon: mdi:lock
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_gear_state
-            name: Landing Gear
-            icon: mdi:airplane-landing
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_vtol_state
-            name: VTOL
-            icon: mdi:helicopter
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_transformation_state
-            name: Transformation
-            icon: mdi:axis-z-rotate-clockwise
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_lights
+            entity: switch.sc_cmd_ship_lights
             name: Exterior Lights
             icon: mdi:car-light-high
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_flight_light_amp
-            name: Flight Light Amp
-            icon: mdi:brightness-6
+            entity: switch.sc_cmd_ship_gear
+            name: Landing Gear
+            icon: mdi:airplane-landing
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_turret_light_amp
-            name: Turret Light Amp
-            icon: mdi:brightness-6
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Annunciator Panel
-            heading_style: title
-            icon: mdi:alert-octagon
-          - type: tile
-            entity: sensor.sc_ship_annunciator_pwr
-            name: PWR
-            icon: mdi:flash-alert
+            entity: switch.sc_cmd_ship_vtol
+            name: VTOL
+            icon: mdi:helicopter
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.sc_ship_annunciator_wpn
-            name: WPN
-            icon: mdi:pistol
+            entity: switch.sc_cmd_ship_doors
+            name: Ship Doors
+            icon: mdi:door-open
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.sc_ship_annunciator_thr
-            name: THR
-            icon: mdi:engine
+            entity: switch.sc_cmd_ship_door_locks
+            name: Door Locks
+            icon: mdi:lock
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.sc_ship_annunciator_shld
-            name: SHLD
-            icon: mdi:shield-alert
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_cool
-            name: COOL
-            icon: mdi:snowflake-alert
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_qdrv
-            name: QDRV
-            icon: mdi:rocket
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_radr
-            name: RADR
-            icon: mdi:radar
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_prox
-            name: PROX
-            icon: mdi:alert-octagon
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_hit
-            name: HIT
-            icon: mdi:target
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_annunciator_misl
-            name: MISL
-            icon: mdi:missile
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Power Subsystems
-            heading_style: title
-            icon: mdi:power
-          - type: tile
-            entity: binary_sensor.sc_ship_power_powerplants
-            name: Powerplants
-            icon: mdi:power-plug
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_engines
-            name: Engines
-            icon: mdi:engine
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_weapons
-            name: Weapons
-            icon: mdi:pistol
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_coolers
-            name: Coolers
-            icon: mdi:snowflake
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_life_support
-            name: Life Support
-            icon: mdi:air-filter
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_gravity_generators
-            name: Gravity Gen
-            icon: mdi:earth
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_sensors
-            name: Sensors
-            icon: mdi:radar
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_shield_generators
-            name: Shield Gen
-            icon: mdi:shield
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_power_shield_emitters
-            name: Shield Emitters
-            icon: mdi:shield-check
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: IFCS & HUD Settings
-            heading_style: title
-            icon: mdi:tune
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_coupled
-            name: Coupled
+            entity: switch.sc_cmd_ship_coupled
+            name: Coupled Mode
             icon: mdi:axis-arrow
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_ifcs_esp
-            name: ESP
-            icon: mdi:crosshairs
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_g_safe
-            name: G-Safe
-            icon: mdi:shield-check
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_cruise_mode
-            name: Cruise Mode
+            entity: switch.sc_cmd_ship_cruise
+            name: Cruise Control
             icon: mdi:speedometer
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_ifcs_speed_limiter
+            entity: switch.sc_cmd_ship_speed_limiter
             name: Speed Limiter
             icon: mdi:gauge
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_ifcs_gravity_comp
-            name: Gravity Comp
-            icon: mdi:earth
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_wind_comp
-            name: Wind Comp
-            icon: mdi:weather-windy
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_proximity_assist
-            name: Proximity Assist
+            entity: button.sc_cmd_ship_radar_ping
+            name: Radar Ping
             icon: mdi:radar
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sc_cmd_ship_radar_ping
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_ifcs_proximity_assist_landing
-            name: Landing Assist
-            icon: mdi:airplane-landing
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_stability
-            name: IFCS Stability
-            icon: mdi:scale-balance
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_core
-            name: IFCS Core
-            icon: mdi:chip
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_ifcs_command_behaviour
-            name: Command Mode
-            icon: mdi:gamepad-variant
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_spacebreak_boost
-            name: Spacebrake Boost
-            icon: mdi:car-brake-abs
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_g_safe_disabled_by_boost
-            name: G-Safe Boost Off
-            icon: mdi:shield-off
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_adv_hud_scm
-            name: Adv HUD SCM
-            icon: mdi:monitor-dashboard
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_adv_hud_nav
-            name: Adv HUD NAV
-            icon: mdi:navigation
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_adv_hud_labels
-            name: Adv HUD Labels
-            icon: mdi:label
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_course_prediction
-            name: Course Prediction
-            icon: mdi:vector-curve
+            entity: button.sc_cmd_ship_power_all
+            name: Toggle All Power
+            icon: mdi:power
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sc_cmd_ship_power_all
             grid_options:
               columns: 6
 
       - type: grid
         cards:
           - type: heading
-            heading: Weapons, Countermeasures & FFB
+            heading: Combat & Power
             heading_style: title
             icon: mdi:crosshairs-gps
           - type: tile
@@ -619,108 +299,63 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_gimbals_locked
-            name: Gimbals Locked
-            icon: mdi:lock
+            entity: switch.sc_cmd_ship_power_weapons
+            name: Weapons Power
+            icon: mdi:pistol
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_staggered_fire
-            name: Staggered Fire
-            icon: mdi:dots-horizontal
+            entity: switch.sc_cmd_ship_power_shields
+            name: Shields Power
+            icon: mdi:shield
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_precision_lines
-            name: Precision Lines
-            icon: mdi:crosshairs
+            entity: switch.sc_cmd_ship_power_engines
+            name: Engines Power
+            icon: mdi:engine
+            features:
+              - type: toggle
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_magnified_ui
-            name: Magnified UI
-            icon: mdi:magnify-plus
+            entity: sensor.sc_ship_annunciator_misl
+            name: Missile Warning
+            icon: mdi:missile
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_lag_pips
-            name: Lag Pips
-            icon: mdi:target-variant
+            entity: button.sc_cmd_ship_master_mode_scm
+            name: "Mode: SCM"
+            icon: mdi:shield-airplane
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sc_cmd_ship_master_mode_scm
             grid_options:
               columns: 6
           - type: tile
-            entity: binary_sensor.sc_ship_weapons_single_pips
-            name: Single Pips
-            icon: mdi:target
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_weapons_fading_pips
-            name: Fading Pips
-            icon: mdi:blur
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_ship_weapons_fallback_convergence
-            name: Fallback Convergence
-            icon: mdi:ruler
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_ffb_gunfire
-            name: FFB Gunfire
-            icon: mdi:vibrate
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_ship_ffb_stick_shaker
-            name: FFB Stick Shaker
-            icon: mdi:vibrate
+            entity: button.sc_cmd_ship_master_mode_stealth
+            name: "Mode: Stealth"
+            icon: mdi:eye-off-outline
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sc_cmd_ship_master_mode_stealth
             grid_options:
               columns: 6
 
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: Flight Telemetry History
-            heading_style: title
-            icon: mdi:chart-line
-          - type: history-graph
-            title: Speed & Altitude (1h)
-            hours_to_show: 1
-            entities:
-              - entity: sensor.sc_ship_speed
-                name: Speed (m/s)
-                color: "#38bdf8"
-              - entity: sensor.sc_ship_altitude
-                name: Altitude (m)
-                color: "#f59e0b"
-            grid_options:
-              columns: full
-              rows: 4
-          - type: history-graph
-            title: Shields & Fuel (1h)
-            hours_to_show: 1
-            entities:
-              - entity: sensor.sc_ship_shields_level
-                name: Shields (%)
-                color: "#60a5fa"
-              - entity: sensor.sc_ship_hydrogen_fuel
-                name: Hydrogen (%)
-                color: "#34d399"
-              - entity: sensor.sc_ship_quantum_fuel
-                name: Quantum (%)
-                color: "#a78bfa"
-            grid_options:
-              columns: full
-              rows: 4
-
-  - title: Pilot Vitals & Environment
-    path: pilot-vitals
-    icon: mdi:heart-pulse
+  - title: Pilot & Mission
+    path: pilot
+    icon: mdi:account-heart
     type: sections
-    max_columns: 4
+    max_columns: 3
     badges:
       - type: entity
         entity: sensor.sc_pilot_locomotion
@@ -728,10 +363,15 @@ views:
         show_state: true
         icon: mdi:walk
       - type: entity
-        entity: sensor.sc_pilot_health
+        entity: sensor.sc_pilot_location
         show_name: true
         show_state: true
-        icon: mdi:heart-pulse
+        icon: mdi:map-marker
+      - type: entity
+        entity: sensor.sc_pilot_crime_stat
+        show_name: true
+        show_state: true
+        icon: mdi:alert-decagram
       - type: entity
         entity: binary_sensor.sc_pilot_breathable_atmosphere
         show_name: true
@@ -741,108 +381,7 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Navigation & Pilot State
-            heading_style: title
-            icon: mdi:account
-          - type: shortcut
-            label: Flight & Ship
-            icon: mdi:rocket-launch
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/flight-ship
-            grid_options:
-              columns: 6
-          - type: shortcut
-            label: Controls
-            icon: mdi:tune
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/controls-diagnostics
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_locomotion
-            name: Locomotion
-            icon: mdi:walk
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_crew_role
-            name: Crew Role
-            icon: mdi:account-hard-hat
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_seat_name
-            name: Seat Name
-            icon: mdi:seat
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_uec_balance
-            name: aUEC Balance
-            icon: mdi:cash
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_operator_mode
-            name: Operator Mode
-            icon: mdi:gamepad-variant
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_star_system
-            name: Star System
-            icon: mdi:orbit
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_location
-            name: Location
-            icon: mdi:map-marker
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_jurisdiction
-            name: Jurisdiction
-            icon: mdi:scale-balance
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_pilot_armistice_zone
-            name: Armistice Zone
-            icon: mdi:shield-lock-outline
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_crime_stat
-            name: CrimeStat
-            icon: mdi:alert-decagram
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_tracked_contract
-            name: Tracked Contract
-            icon: mdi:clipboard-text
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_contract_objective
-            name: Contract Objective
-            icon: mdi:checkbox-marked-circle-outline
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_last_event
-            name: Last Game Event
-            icon: mdi:bell-ring
-            grid_options:
-              columns: 12
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Pilot Vitals
+            heading: Suit Vitals
             heading_style: title
             icon: mdi:heart-pulse
           - type: gauge
@@ -901,26 +440,75 @@ views:
               columns: 6
           - type: tile
             entity: sensor.sc_pilot_body_temperature
-            name: Body Temperature
+            name: Body Temp
             icon: mdi:thermometer
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_pilot_intoxication_level
-            name: Intoxication
-            icon: mdi:glass-mug-variant
             grid_options:
               columns: 6
 
       - type: grid
         cards:
           - type: heading
-            heading: Suit & External Environment
+            heading: Mission & Location
+            heading_style: title
+            icon: mdi:compass
+          - type: tile
+            entity: sensor.sc_pilot_tracked_contract
+            name: Active Contract
+            icon: mdi:clipboard-text
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.sc_pilot_contract_objective
+            name: Objective
+            icon: mdi:checkbox-marked-circle-outline
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.sc_pilot_star_system
+            name: Star System
+            icon: mdi:orbit
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_pilot_location
+            name: Location
+            icon: mdi:map-marker
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_pilot_jurisdiction
+            name: Jurisdiction
+            icon: mdi:scale-balance
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.sc_pilot_armistice_zone
+            name: Armistice Zone
+            icon: mdi:shield-lock-outline
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_pilot_crime_stat
+            name: CrimeStat
+            icon: mdi:alert-decagram
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_pilot_uec_balance
+            name: aUEC Balance
+            icon: mdi:cash
+            grid_options:
+              columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Suit Environment
             heading_style: title
             icon: mdi:earth
           - type: tile
             entity: binary_sensor.sc_pilot_breathable_atmosphere
-            name: Breathable Atmosphere
+            name: Breathable Air
             icon: mdi:air-filter
             grid_options:
               columns: 6
@@ -931,53 +519,35 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.sc_pilot_pressure
-            name: Ambient Pressure
-            icon: mdi:gauge
-            grid_options:
-              columns: 6
-          - type: tile
             entity: sensor.sc_pilot_gravity
-            name: Local Gravity
+            name: Gravity
             icon: mdi:earth
             grid_options:
               columns: 6
           - type: tile
+            entity: sensor.sc_pilot_pressure
+            name: Pressure
+            icon: mdi:gauge
+            grid_options:
+              columns: 6
+          - type: tile
             entity: sensor.sc_pilot_ambient_radiation_rate
-            name: Ambient Radiation
+            name: Radiation
             icon: mdi:radioactive
             grid_options:
               columns: 6
-
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: Vitals History
-            heading_style: title
-            icon: mdi:chart-line
-          - type: history-graph
-            title: Suit Vitals & Heart Rate (1h)
-            hours_to_show: 1
-            entities:
-              - entity: sensor.sc_pilot_health
-                name: Health (%)
-                color: "#ef4444"
-              - entity: sensor.sc_pilot_oxygen
-                name: Oxygen (%)
-                color: "#38bdf8"
-              - entity: sensor.sc_pilot_heart_rate
-                name: Heart Rate (bpm)
-                color: "#f472b6"
+          - type: tile
+            entity: sensor.sc_pilot_intoxication_level
+            name: Intoxication
+            icon: mdi:glass-mug-variant
             grid_options:
-              columns: full
-              rows: 4
+              columns: 6
 
-  - title: Controls & Diagnostics
-    path: controls-diagnostics
+  - title: Systems & Session
+    path: systems
     icon: mdi:tune
     type: sections
-    max_columns: 4
+    max_columns: 3
     badges:
       - type: entity
         entity: binary_sensor.sc_bridge_game_connected
@@ -985,70 +555,27 @@ views:
         show_state: true
         icon: mdi:lan-connect
       - type: entity
-        entity: binary_sensor.sc_bridge_game_spawned
+        entity: sensor.sc_game_fps
         show_name: true
         show_state: true
-        icon: mdi:account-check
+        icon: mdi:speedometer
       - type: entity
-        entity: sensor.sc_bridge_sdk_version
+        entity: sensor.sc_game_ping
         show_name: true
         show_state: true
-        icon: mdi:tag
+        icon: mdi:lan-pending
+      - type: entity
+        entity: sensor.sc_game_shard_name
+        show_name: true
+        show_state: true
+        icon: mdi:server-network
     sections:
       - type: grid
         cards:
           - type: heading
-            heading: Ship Toggle Controls
+            heading: Flight Assists & Modes
             heading_style: title
-            icon: mdi:toggle-switch
-          - type: tile
-            entity: switch.sc_cmd_ship_lights
-            name: Exterior Lights
-            icon: mdi:car-light-high
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_gear
-            name: Landing Gear
-            icon: mdi:airplane-landing
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_vtol
-            name: VTOL Thrusters
-            icon: mdi:helicopter
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_coupled
-            name: IFCS Coupled
-            icon: mdi:axis-arrow
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_cruise
-            name: Cruise Control
-            icon: mdi:speedometer
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_speed_limiter
-            name: Speed Limiter
-            icon: mdi:gauge
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
+            icon: mdi:airplane-cog
           - type: tile
             entity: switch.sc_cmd_ship_esp
             name: IFCS ESP
@@ -1074,6 +601,14 @@ views:
             grid_options:
               columns: 6
           - type: tile
+            entity: switch.sc_cmd_ship_wind_comp
+            name: Wind Comp
+            icon: mdi:weather-windy
+            features:
+              - type: toggle
+            grid_options:
+              columns: 6
+          - type: tile
             entity: switch.sc_cmd_ship_proximity_assist
             name: Proximity Assist
             icon: mdi:radar
@@ -1090,99 +625,11 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: switch.sc_cmd_ship_wind_comp
-            name: Wind Comp
-            icon: mdi:weather-windy
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
             entity: switch.sc_cmd_ship_light_amp
             name: Light Amp
             icon: mdi:brightness-6
             features:
               - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_power_engines
-            name: Engines Power
-            icon: mdi:engine
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_power_weapons
-            name: Weapons Power
-            icon: mdi:pistol
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_power_shields
-            name: Shields Power
-            icon: mdi:shield
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_doors
-            name: Ship Doors
-            icon: mdi:door-open
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: switch.sc_cmd_ship_door_locks
-            name: Ship Door Locks
-            icon: mdi:lock
-            features:
-              - type: toggle
-            grid_options:
-              columns: 6
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Ship Actions
-            heading_style: title
-            icon: mdi:gesture-tap-button
-          - type: tile
-            entity: button.sc_cmd_ship_power_all
-            name: Toggle All Power
-            icon: mdi:power
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.sc_cmd_ship_power_all
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: button.sc_cmd_ship_master_mode_scm
-            name: Master Mode SCM
-            icon: mdi:shield-airplane
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.sc_cmd_ship_master_mode_scm
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: button.sc_cmd_ship_master_mode_stealth
-            name: Master Mode Stealth
-            icon: mdi:eye-off-outline
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.sc_cmd_ship_master_mode_stealth
             grid_options:
               columns: 6
           - type: tile
@@ -1194,28 +641,6 @@ views:
               perform_action: button.press
               target:
                 entity_id: button.sc_cmd_pilot_operator_mode_cycle
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: button.sc_cmd_ship_reset_gmeter
-            name: Reset Peak G-Meter
-            icon: mdi:restart
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.sc_cmd_ship_reset_gmeter
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: button.sc_cmd_ship_radar_ping
-            name: Radar Ping (500ms)
-            icon: mdi:radar
-            tap_action:
-              action: perform-action
-              perform_action: button.press
-              target:
-                entity_id: button.sc_cmd_ship_radar_ping
             grid_options:
               columns: 6
           - type: tile
@@ -1240,43 +665,24 @@ views:
                 entity_id: button.sc_cmd_ship_transform_retract
             grid_options:
               columns: 6
+          - type: tile
+            entity: button.sc_cmd_ship_reset_gmeter
+            name: Reset Peak G-Meter
+            icon: mdi:restart
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sc_cmd_ship_reset_gmeter
+            grid_options:
+              columns: 6
 
       - type: grid
         cards:
           - type: heading
-            heading: Game Session & Diagnostics
+            heading: Game & Server
             heading_style: title
-            icon: mdi:heart-pulse
-          - type: tile
-            entity: binary_sensor.sc_bridge_game_connected
-            name: Game Connected
-            icon: mdi:lan-connect
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: binary_sensor.sc_bridge_game_spawned
-            name: Game Spawned
-            icon: mdi:account-check
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_bridge_connection_state
-            name: Connection State
-            icon: mdi:connection
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_bridge_sdk_version
-            name: SDK Version
-            icon: mdi:tag
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_bridge_source_mode
-            name: Source Mode
-            icon: mdi:source-branch
-            grid_options:
-              columns: 6
+            icon: mdi:monitor-dashboard
           - type: tile
             entity: sensor.sc_game_state
             name: Game State
@@ -1285,14 +691,8 @@ views:
               columns: 6
           - type: tile
             entity: sensor.sc_game_fps
-            name: Game FPS
+            name: Client FPS
             icon: mdi:speedometer
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.sc_game_ping
-            name: Ping
-            icon: mdi:lan-pending
             grid_options:
               columns: 6
           - type: tile
@@ -1302,9 +702,52 @@ views:
             grid_options:
               columns: 6
           - type: tile
+            entity: sensor.sc_game_ping
+            name: Ping
+            icon: mdi:lan-pending
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_game_vram_used
+            name: VRAM Used
+            icon: mdi:memory
+            grid_options:
+              columns: 6
+          - type: tile
             entity: sensor.sc_game_shard_name
             name: Shard
             icon: mdi:server-network
+            grid_options:
+              columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bridge Status
+            heading_style: title
+            icon: mdi:lan-connect
+          - type: tile
+            entity: binary_sensor.sc_bridge_game_connected
+            name: Game Connected
+            icon: mdi:lan-connect
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.sc_bridge_game_spawned
+            name: In Universe
+            icon: mdi:account-check
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_bridge_connection_state
+            name: Connection
+            icon: mdi:connection
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.sc_bridge_source_mode
+            name: Source Mode
+            icon: mdi:source-branch
             grid_options:
               columns: 6
           - type: tile
@@ -1313,19 +756,3 @@ views:
             icon: mdi:bell-ring
             grid_options:
               columns: 12
-          - type: shortcut
-            label: Flight & Ship
-            icon: mdi:rocket-launch
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/flight-ship
-            grid_options:
-              columns: 6
-          - type: shortcut
-            label: Pilot Vitals
-            icon: mdi:heart-pulse
-            tap_action:
-              action: navigate
-              navigation_path: /star-citizen/pilot-vitals
-            grid_options:
-              columns: 6
